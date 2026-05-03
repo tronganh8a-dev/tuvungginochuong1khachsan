@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>フロント業務 — Bài Test Từ Vựng</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f1f3d;
+    --navy-mid: #1a3060;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --cream: #f8f4ed;
+    --white: #ffffff;
+    --slate: #4a5568;
+    --correct: #2d6a4f;
+    --correct-bg: #d8f3dc;
+    --wrong: #9b2226;
+    --wrong-bg: #fde8e8;
+    --neutral-bg: #f0f4ff;
+    --border: #dde3f0;
+    --shadow: 0 4px 24px rgba(15,31,61,0.10);
+    --shadow-lg: 0 8px 40px rgba(15,31,61,0.16);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    min-height: 100vh;
+    padding-bottom: 60px;
+  }
+
+  /* HEADER */
+  .site-header {
+    background: var(--navy);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.18);
+  }
+  .header-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .header-title {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .header-title .jp {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 18px;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+  }
+  .header-title .vn {
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .score-pill {
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.35);
+    border-radius: 100px;
+    padding: 8px 18px;
+    text-align: center;
+    min-width: 90px;
+  }
+  .score-pill .score-num {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .score-pill .score-label {
+    font-size: 10px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  /* PROGRESS */
+  .progress-wrap {
+    background: var(--navy-mid);
+    padding: 0 24px 14px;
+  }
+  .progress-bar-track {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .progress-bar-bg {
+    background: rgba(255,255,255,0.12);
+    border-radius: 100px;
+    height: 4px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    border-radius: 100px;
+    transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+    width: 0%;
+  }
+  .progress-text {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: rgba(255,255,255,0.4);
+    margin-top: 6px;
+    letter-spacing: 0.04em;
+  }
+
+  /* TAB NAV */
+  .tab-nav {
+    max-width: 800px;
+    margin: 28px auto 0;
+    padding: 0 24px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    padding: 8px 16px;
+    border-radius: 100px;
+    border: 1.5px solid var(--border);
+    background: var(--white);
+    color: var(--slate);
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .tab-btn:hover {
+    border-color: var(--navy);
+    color: var(--navy);
+  }
+  .tab-btn.active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--white);
+  }
+  .tab-btn .tab-count {
+    display: inline-block;
+    background: rgba(201,168,76,0.25);
+    color: var(--gold);
+    border-radius: 100px;
+    font-size: 10px;
+    padding: 1px 7px;
+    margin-left: 5px;
+    font-weight: 600;
+  }
+  .tab-btn.active .tab-count {
+    background: rgba(201,168,76,0.3);
+  }
+
+  /* SECTION HEADER */
+  .section-head {
+    max-width: 800px;
+    margin: 28px auto 0;
+    padding: 0 24px;
+  }
+  .section-head h2 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 20px;
+    color: var(--navy);
+    font-weight: 700;
+  }
+  .section-head p {
+    font-size: 13px;
+    color: var(--slate);
+    margin-top: 4px;
+  }
+
+  /* QUESTION CARD */
+  .questions-wrap {
+    max-width: 800px;
+    margin: 20px auto 0;
+    padding: 0 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .q-card {
+    background: var(--white);
+    border-radius: 16px;
+    border: 1.5px solid var(--border);
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+    box-shadow: var(--shadow);
+  }
+  .q-card:hover { box-shadow: var(--shadow-lg); }
+
+  .q-card.answered-correct {
+    border-color: #95d5b2;
+  }
+  .q-card.answered-wrong {
+    border-color: #f4a5a5;
+  }
+
+  .q-header {
+    padding: 18px 20px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .q-num {
+    background: var(--navy);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 100px;
+    white-space: nowrap;
+    letter-spacing: 0.04em;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+  .q-type-badge {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 100px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .badge-mc { background: #dbeafe; color: #1e40af; }
+  .badge-fill { background: #fef3c7; color: #92400e; }
+  .badge-tf { background: #f3e8ff; color: #6b21a8; }
+  .badge-trans { background: #dcfce7; color: #166534; }
+
+  .q-text {
+    flex: 1;
+  }
+  .q-text .jp-sentence {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 17px;
+    color: var(--navy);
+    line-height: 1.7;
+    font-weight: 700;
+  }
+  .q-text .vn-sentence {
+    font-size: 13px;
+    color: var(--slate);
+    margin-top: 4px;
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  /* MC OPTIONS */
+  .q-options {
+    padding: 14px 20px 18px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  @media (max-width: 500px) {
+    .q-options { grid-template-columns: 1fr; }
+  }
+  .opt-btn {
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--neutral-bg);
+    cursor: pointer;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 13px;
+    color: var(--navy);
+    text-align: left;
+    transition: all 0.18s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    line-height: 1.4;
+  }
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--navy-mid);
+    background: #e8ecf8;
+    transform: translateY(-1px);
+  }
+  .opt-btn:disabled { cursor: default; }
+  .opt-btn .opt-letter {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+    transition: all 0.18s;
+  }
+  .opt-btn.correct {
+    background: var(--correct-bg);
+    border-color: #52b788;
+    color: var(--correct);
+  }
+  .opt-btn.correct .opt-letter {
+    background: #52b788;
+    border-color: #52b788;
+    color: white;
+  }
+  .opt-btn.wrong {
+    background: var(--wrong-bg);
+    border-color: #e07575;
+    color: var(--wrong);
+  }
+  .opt-btn.wrong .opt-letter {
+    background: #e07575;
+    border-color: #e07575;
+    color: white;
+  }
+  .opt-btn.reveal-correct {
+    background: var(--correct-bg);
+    border-color: #52b788;
+    color: var(--correct);
+    opacity: 0.7;
+  }
+
+  /* FILL IN BLANK */
+  .fill-area {
+    padding: 14px 20px 18px;
+  }
+  .fill-input-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .fill-input {
+    flex: 1;
+    min-width: 180px;
+    padding: 11px 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    font-family: 'Noto Serif JP', serif;
+    font-size: 16px;
+    color: var(--navy);
+    background: var(--neutral-bg);
+    outline: none;
+    transition: border-color 0.18s;
+  }
+  .fill-input:focus {
+    border-color: var(--navy-mid);
+    background: var(--white);
+  }
+  .fill-input.correct {
+    border-color: #52b788;
+    background: var(--correct-bg);
+    color: var(--correct);
+  }
+  .fill-input.wrong {
+    border-color: #e07575;
+    background: var(--wrong-bg);
+    color: var(--wrong);
+  }
+  .fill-input:disabled { cursor: default; }
+
+  .check-btn {
+    padding: 11px 22px;
+    border-radius: 10px;
+    background: var(--navy);
+    color: var(--white);
+    border: none;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s;
+    white-space: nowrap;
+  }
+  .check-btn:hover { background: var(--navy-mid); }
+  .check-btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  /* WORD BANK */
+  .word-bank {
+    padding: 10px 20px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .word-bank-label {
+    font-size: 11px;
+    color: var(--slate);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    width: 100%;
+    margin-bottom: 2px;
+  }
+  .word-chip {
+    padding: 5px 12px;
+    border-radius: 100px;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    font-family: 'Noto Serif JP', serif;
+    font-size: 13px;
+    color: var(--navy);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .word-chip:hover {
+    background: var(--navy);
+    color: var(--white);
+    border-color: var(--navy);
+  }
+  .word-chip.used {
+    opacity: 0.3;
+    pointer-events: none;
+  }
+
+  /* TRUE FALSE */
+  .tf-area {
+    padding: 14px 20px 18px;
+    display: flex;
+    gap: 10px;
+  }
+  .tf-btn {
+    flex: 1;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--neutral-bg);
+    cursor: pointer;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    transition: all 0.18s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .tf-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+  }
+  .tf-btn.true-btn { color: #1e40af; }
+  .tf-btn.false-btn { color: #7c1d1d; }
+  .tf-btn:hover:not(:disabled).true-btn { background: #dbeafe; border-color: #60a5fa; }
+  .tf-btn:hover:not(:disabled).false-btn { background: var(--wrong-bg); border-color: #f4a5a5; }
+  .tf-btn.correct { background: var(--correct-bg); border-color: #52b788; color: var(--correct); }
+  .tf-btn.wrong { background: var(--wrong-bg); border-color: #e07575; color: var(--wrong); }
+  .tf-btn:disabled { cursor: default; }
+
+  /* TRANSLATION */
+  .trans-area {
+    padding: 14px 20px 18px;
+  }
+  .trans-input {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 14px;
+    color: var(--navy);
+    background: var(--neutral-bg);
+    outline: none;
+    resize: none;
+    transition: border-color 0.18s;
+    min-height: 56px;
+  }
+  .trans-input:focus {
+    border-color: var(--navy-mid);
+    background: var(--white);
+  }
+  .trans-reveal-btn {
+    margin-top: 10px;
+    padding: 10px 20px;
+    border-radius: 10px;
+    background: transparent;
+    border: 1.5px solid var(--navy);
+    color: var(--navy);
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .trans-reveal-btn:hover { background: var(--navy); color: white; }
+
+  /* FEEDBACK */
+  .q-feedback {
+    margin: 0 20px 16px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.6;
+    display: none;
+    animation: fadeUp 0.25s ease;
+  }
+  .q-feedback.show { display: block; }
+  .q-feedback.correct-fb {
+    background: var(--correct-bg);
+    border-left: 4px solid #52b788;
+    color: var(--correct);
+  }
+  .q-feedback.wrong-fb {
+    background: var(--wrong-bg);
+    border-left: 4px solid #e07575;
+    color: var(--wrong);
+  }
+  .q-feedback.reveal-fb {
+    background: #fef9e7;
+    border-left: 4px solid var(--gold);
+    color: #7a5c00;
+  }
+  .fb-icon { font-size: 16px; margin-right: 6px; }
+  .fb-answer {
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 700;
+    font-size: 15px;
+    display: block;
+    margin-top: 4px;
+  }
+  .fb-note {
+    font-size: 12px;
+    opacity: 0.8;
+    margin-top: 3px;
+    display: block;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* RESULT BANNER */
+  .result-banner {
+    display: none;
+    max-width: 800px;
+    margin: 28px auto 0;
+    padding: 0 24px;
+  }
+  .result-banner.show { display: block; }
+  .result-inner {
+    background: var(--navy);
+    border-radius: 20px;
+    padding: 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .result-inner::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 180px; height: 180px;
+    background: radial-gradient(circle, rgba(201,168,76,0.18) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .result-jp {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+  }
+  .result-score {
+    font-size: 56px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1;
+  }
+  .result-score span {
+    font-size: 20px;
+    color: rgba(255,255,255,0.5);
+    font-weight: 400;
+  }
+  .result-label {
+    font-size: 16px;
+    color: var(--gold);
+    margin-top: 8px;
+    font-weight: 600;
+  }
+  .result-note {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 6px;
+  }
+  .retry-btn {
+    margin-top: 20px;
+    padding: 12px 32px;
+    border-radius: 100px;
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .retry-btn:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  /* HIDDEN */
+  .tab-section { display: none; }
+  .tab-section.active { display: block; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-title">
+      <span class="jp">フロント業務 — 語彙テスト</span>
+      <span class="vn">Bài test từ vựng chương 1 · Tokutei Gino</span>
+    </div>
+    <div class="score-pill">
+      <div class="score-num" id="scoreDisplay">0</div>
+      <div class="score-label">Điểm</div>
+    </div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-bar-track">
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressBar"></div>
+      </div>
+      <div class="progress-text">
+        <span id="progressText">0 / 30 câu</span>
+        <span id="progressPct">0%</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="tab-nav">
+  <button class="tab-btn active" onclick="switchTab('mc')">Trắc nghiệm <span class="tab-count">10</span></button>
+  <button class="tab-btn" onclick="switchTab('fill')">Điền vào chỗ trống <span class="tab-count">8</span></button>
+  <button class="tab-btn" onclick="switchTab('tf')">Đúng / Sai <span class="tab-count">8</span></button>
+  <button class="tab-btn" onclick="switchTab('trans')">Dịch nhanh <span class="tab-count">4</span></button>
+</nav>
+
+<!-- ======================== DẠNG 1: TRẮC NGHIỆM ======================== -->
+<div id="tab-mc" class="tab-section active">
+  <div class="section-head">
+    <h2>Dạng 1 — Trắc nghiệm</h2>
+    <p>Chọn nghĩa đúng của từ tiếng Nhật</p>
+  </div>
+  <div class="questions-wrap" id="mc-questions"></div>
+</div>
+
+<!-- ======================== DẠNG 2: ĐIỀN CHỖ TRỐNG ======================== -->
+<div id="tab-fill" class="tab-section">
+  <div class="section-head">
+    <h2>Dạng 2 — Điền vào chỗ trống</h2>
+    <p>Chọn từ đúng từ bộ từ cho sẵn hoặc tự gõ vào ô trống</p>
+  </div>
+  <div class="questions-wrap" id="fill-questions"></div>
+</div>
+
+<!-- ======================== DẠNG 3: ĐÚNG SAI ======================== -->
+<div id="tab-tf" class="tab-section">
+  <div class="section-head">
+    <h2>Dạng 3 — Đúng hay Sai?</h2>
+    <p>Câu dùng từ đúng nghĩa không?</p>
+  </div>
+  <div class="questions-wrap" id="tf-questions"></div>
+</div>
+
+<!-- ======================== DẠNG 4: DỊCH NHANH ======================== -->
+<div id="tab-trans" class="tab-section">
+  <div class="section-head">
+    <h2>Dạng 4 — Dịch nhanh</h2>
+    <p>Tự dịch câu tiếng Nhật, sau đó nhấn "Xem đáp án"</p>
+  </div>
+  <div class="questions-wrap" id="trans-questions"></div>
+</div>
+
+<!-- RESULT BANNER -->
+<div class="result-banner" id="resultBanner">
+  <div class="result-inner">
+    <div class="result-jp">結果発表 — Kết quả</div>
+    <div class="result-score" id="resultScore">0 <span>/ 26</span></div>
+    <div class="result-label" id="resultLabel">—</div>
+    <div class="result-note" id="resultNote">—</div>
+    <button class="retry-btn" onclick="resetAll()">Làm lại từ đầu</button>
+  </div>
+</div>
+
+<script>
+// ==================== DATA ====================
+
+const mcData = [
+  {
+    jp: '満室（まんしつ）',
+    vn: null,
+    options: ['Phòng trống', 'Hết phòng', 'Phòng đôi', 'Phòng hạng sang'],
+    answer: 1,
+    note: '満室 = hết phòng. Đối lập là 空室（くうしつ）= còn phòng.'
+  },
+  {
+    jp: '空室（くうしつ）',
+    vn: null,
+    options: ['Phòng tối', 'Phòng nhỏ', 'Hết phòng', 'Còn phòng trống'],
+    answer: 3,
+    note: '空室 = phòng trống / còn phòng. 空 ở đây nghĩa là trống rỗng.'
+  },
+  {
+    jp: 'チェックアウト',
+    vn: null,
+    options: ['Nhận phòng', 'Đặt phòng', 'Trả phòng', 'Hủy phòng'],
+    answer: 2,
+    note: 'チェックアウト = check-out = trả phòng. チェックイン = nhận phòng.'
+  },
+  {
+    jp: '避難経路（ひなんけいろ）',
+    vn: null,
+    options: ['Lối vào chính', 'Đường thoát nạn', 'Hành lang', 'Thang máy'],
+    answer: 1,
+    note: '避難（ひなん）= thoát nạn / sơ tán. 経路（けいろ）= đường / lộ trình.'
+  },
+  {
+    jp: '領収書（りょうしゅうしょ）',
+    vn: null,
+    options: ['Hóa đơn chi tiết', 'Thẻ phòng', 'Biên lai sau thanh toán', 'Phiếu đặt phòng'],
+    answer: 2,
+    note: '領収書 = biên lai, trao SAU khi thu tiền. Khác với 請求明細書 = hóa đơn chi tiết, trình TRƯỚC.'
+  },
+  {
+    jp: 'ノーショー',
+    vn: null,
+    options: ['Khách đến sớm', 'Đặt phòng rồi không đến', 'Hủy phòng', 'Đến muộn'],
+    answer: 1,
+    note: 'No-show = đặt phòng nhưng không đến và không báo. Điểm thi hay hỏi.'
+  },
+  {
+    jp: '請求明細書（せいきゅうめいさいしょ）',
+    vn: null,
+    options: ['Biên lai sau thanh toán', 'Phiếu xác nhận đặt phòng', 'Hóa đơn chi tiết trình trước khi thu tiền', 'Hợp đồng lưu trú'],
+    answer: 2,
+    note: '請求（せいきゅう）= yêu cầu thanh toán. 明細（めいさい）= chi tiết. Trình cho khách xem trước, rồi mới thu tiền.'
+  },
+  {
+    jp: '館内利用（かんないりよう）',
+    vn: null,
+    options: ['Tiện ích miễn phí trong phòng', 'Dịch vụ dùng thêm ngoài gói phòng', 'Phí dịch vụ bắt buộc', 'Dịch vụ đặt qua điện thoại'],
+    answer: 1,
+    note: '館内（かんない）= trong khách sạn. 利用（りよう）= sử dụng. Xác nhận khi check-out.'
+  },
+  {
+    jp: 'コンシェルジュ',
+    vn: null,
+    options: ['Dọn dẹp phòng', 'Đón tiễn khách tại cửa', 'Cung cấp thông tin và sắp xếp dịch vụ', 'Phụ trách thanh toán'],
+    answer: 2,
+    note: 'Concierge chuyên 館内外（かんないがい）= thông tin trong và ngoài khách sạn. Cơ sở nhỏ thì lễ tân kiêm nhiệm.'
+  },
+  {
+    jp: 'アップグレード',
+    vn: null,
+    options: ['Hủy đặt phòng', 'Nâng cấp lên phòng tốt hơn', 'Đổi sang phòng rẻ hơn', 'Thêm người vào phòng'],
+    answer: 1,
+    note: 'Upgrade = lên phòng tốt hơn. Lưu ý: dù tốt cho khách vẫn phải xin phép — điểm thi hay ra.'
+  }
+];
+
+const fillData = [
+  {
+    sentence: '申し訳ございません、ただいま______でございます。',
+    vn: 'Xin lỗi, hiện tại chúng tôi đã ______.',
+    answer: '満室',
+    hint: 'Trạng thái không còn phòng trống',
+    note: '満室（まんしつ）= hết phòng'
+  },
+  {
+    sentence: '外国人のお客様には______のコピーをとって保管する必要があります。',
+    vn: 'Cần sao chụp và lưu giữ ______ của khách nước ngoài.',
+    answer: 'パスポート',
+    hint: 'Giấy tờ di chuyển quốc tế',
+    note: 'Theo luật Nhật, bắt buộc sao chụp và lưu giữ — không chỉ xem qua.'
+  },
+  {
+    sentence: 'お支払いいただいた後に______を発行いたします。',
+    vn: 'Sau khi quý khách thanh toán, chúng tôi sẽ xuất ______.',
+    answer: '領収書',
+    hint: 'Chứng từ sau khi đã thu tiền',
+    note: '領収書（りょうしゅうしょ）= biên lai, phát hành SAU khi nhận tiền.'
+  },
+  {
+    sentence: '______の場所はエレベーターの右手にございます。',
+    vn: '______ nằm ở bên phải thang máy.',
+    answer: '非常口',
+    hint: 'Lối thoát trong tình huống khẩn cấp',
+    note: '非常口（ひじょうぐち）= lối thoát hiểm. Bắt buộc giới thiệu khi check-in.'
+  },
+  {
+    sentence: 'ご予約をキャンセルされる場合、______が発生いたします。',
+    vn: 'Trong trường hợp hủy đặt phòng, sẽ phát sinh ______.',
+    answer: 'キャンセル料',
+    hint: 'Khoản tiền phải trả khi hủy',
+    note: 'キャンセル料（りょう）= phí hủy phòng. Theo キャンセルポリシー của từng cơ sở.'
+  },
+  {
+    sentence: 'こちらが305号室の______でございます。',
+    vn: 'Đây là ______ của phòng 305.',
+    answer: 'ルームキー',
+    hint: 'Vật dùng để mở cửa phòng',
+    note: 'Khi trao ルームキー phải xác nhận tên khách và số phòng.'
+  },
+  {
+    sentence: '______は適切に管理しなければなりません。',
+    vn: '______ phải được quản lý một cách thích hợp.',
+    answer: '個人情報',
+    hint: 'Thông tin như tên, số điện thoại của khách',
+    note: '個人情報（こじんじょうほう）= thông tin cá nhân. Không được tiết lộ hay dùng sai mục đích.'
+  },
+  {
+    sentence: '「______、ただいまご確認いたします。」',
+    vn: '"______, để tôi xác nhận ngay ạ."',
+    answer: 'かしこまりました',
+    hint: 'Thay thế cho わかりました khi nói với khách',
+    note: 'かしこまりました = dạng kính ngữ cao nhất khi nhận yêu cầu từ khách.'
+  }
+];
+
+const wordBank = ['満室', 'パスポート', '領収書', '非常口', 'キャンセル料', 'ルームキー', '個人情報', 'かしこまりました'];
+
+const tfData = [
+  {
+    sentence: '満室のとき、「空室がございます」と答える。',
+    vn: 'Khi hết phòng, trả lời "Chúng tôi còn phòng trống."',
+    answer: false,
+    note: '満室のとき → 「ただいま満室でございます」と答えるのが正しい。'
+  },
+  {
+    sentence: '領収書はお支払いの前にお客様にお渡しする。',
+    vn: 'Biên lai được trao cho khách trước khi thanh toán.',
+    answer: false,
+    note: '領収書はお支払いの後に発行する。先に渡すのは請求明細書。'
+  },
+  {
+    sentence: 'ノーショーとは、お客様が予約して来なかったことを指す。',
+    vn: 'No-show là khi khách đã đặt phòng nhưng không đến.',
+    answer: true,
+    note: 'そのとおり。連絡先・交通手段の事前確認がノーショー防止につながる。'
+  },
+  {
+    sentence: '請求明細書とは、お支払い後に発行する受け取りのことである。',
+    vn: 'Hóa đơn chi tiết là chứng từ phát hành sau khi khách thanh toán.',
+    answer: false,
+    note: '請求明細書はお支払いの前にお客様に確認していただくもの。支払い後は領収書を発行する。'
+  },
+  {
+    sentence: 'コンシェルジュは館内外の情報提供や手配を専門にする。',
+    vn: 'Concierge chuyên cung cấp thông tin và sắp xếp dịch vụ trong và ngoài khách sạn.',
+    answer: true,
+    note: 'そのとおり。小さな施設ではフロントが兼務することが多い。'
+  },
+  {
+    sentence: 'アップグレードとは、予約した部屋より安い部屋に変更することである。',
+    vn: 'Upgrade là việc đổi sang phòng rẻ hơn phòng đã đặt.',
+    answer: false,
+    note: 'アップグレードは上位のより良い部屋への変更。たとえ良いことでもお客様の了解が必要。'
+  },
+  {
+    sentence: 'チェックアウト時間は日本全国一律に決まっている。',
+    vn: 'Giờ trả phòng được quy định thống nhất trên toàn nước Nhật.',
+    answer: false,
+    note: 'チェックアウト時間は個々の宿泊施設により異なる。一般的には10時または11時が多い。'
+  },
+  {
+    sentence: '館内利用とは、宿泊料金以外にお客様が使ったサービスのことである。',
+    vn: 'Dịch vụ trong khách sạn là các dịch vụ khách sử dụng ngoài tiền phòng.',
+    answer: true,
+    note: 'そのとおり。飲料・ルームサービス・マッサージなど。チェックアウト時に確認・請求する。'
+  }
+];
+
+const transData = [
+  {
+    jp: '「ただいま満室でございます。」',
+    answer: 'Hiện tại chúng tôi đã hết phòng.',
+    note: 'ただいま = hiện tại. 満室 = hết phòng. でございます = thể kính ngữ của です.'
+  },
+  {
+    jp: '「パスポートをご提示いただけますでしょうか。」',
+    answer: 'Xin quý khách vui lòng cho xem hộ chiếu.',
+    note: 'ご〜いただけますでしょうか = xin quý khách vui lòng〜. Công thức yêu cầu lịch sự nhất.'
+  },
+  {
+    jp: '「キャンセル料が発生いたします。」',
+    answer: 'Sẽ phát sinh phí hủy phòng.',
+    note: '発生（はっせい）いたします = phát sinh (khiêm tốn ngữ). Dùng khi thông báo điều không tốt.'
+  },
+  {
+    jp: '「こちらが請求明細書でございます。ご確認いただけますでしょうか。」',
+    answer: 'Đây là hóa đơn chi tiết. Xin quý khách vui lòng kiểm tra.',
+    note: 'こちら = đây (lịch sự). ご確認いただけますでしょうか = xin vui lòng xác nhận.'
+  }
+];
+
+// ==================== STATE ====================
+let score = 0;
+let answered = 0;
+const TOTAL = 26; // mc:10 + fill:8 + tf:8 = 26 (trans not scored)
+
+function updateProgress() {
+  const pct = Math.round((answered / TOTAL) * 100);
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressText').textContent = answered + ' / ' + TOTAL + ' câu';
+  document.getElementById('progressPct').textContent = pct + '%';
+  document.getElementById('scoreDisplay').textContent = score;
+
+  if (answered >= TOTAL) {
+    showResult();
+  }
+}
+
+function addScore(correct) {
+  if (correct) score++;
+  answered++;
+  updateProgress();
+}
+
+// ==================== RENDER MC ====================
+function renderMC() {
+  const wrap = document.getElementById('mc-questions');
+  mcData.forEach((q, qi) => {
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.id = 'mc-card-' + qi;
+
+    const letters = ['A', 'B', 'C', 'D'];
+    const optsHtml = q.options.map((opt, oi) => `
+      <button class="opt-btn" onclick="checkMC(${qi}, ${oi})" id="mc-opt-${qi}-${oi}">
+        <span class="opt-letter">${letters[oi]}</span>
+        ${opt}
+      </button>
+    `).join('');
+
+    card.innerHTML = `
+      <div class="q-header">
+        <span class="q-num">Q${qi + 1}</span>
+        <span class="q-type-badge badge-mc">Trắc nghiệm</span>
+        <div class="q-text">
+          <div class="jp-sentence">${q.jp}</div>
+          ${q.vn ? `<div class="vn-sentence">${q.vn}</div>` : ''}
+        </div>
+      </div>
+      <div class="q-options">${optsHtml}</div>
+      <div class="q-feedback" id="mc-fb-${qi}"></div>
+    `;
+    wrap.appendChild(card);
+  });
+}
+
+function checkMC(qi, selected) {
+  const q = mcData[qi];
+  const card = document.getElementById('mc-card-' + qi);
+  if (card.classList.contains('answered-correct') || card.classList.contains('answered-wrong')) return;
+
+  const correct = selected === q.answer;
+  const letters = ['A', 'B', 'C', 'D'];
+
+  for (let i = 0; i < 4; i++) {
+    const btn = document.getElementById(`mc-opt-${qi}-${i}`);
+    btn.disabled = true;
+    if (i === q.answer) btn.classList.add('correct');
+    else if (i === selected && !correct) btn.classList.add('wrong');
+  }
+
+  const fb = document.getElementById(`mc-fb-${qi}`);
+  if (correct) {
+    fb.className = 'q-feedback correct-fb show';
+    fb.innerHTML = `<span class="fb-icon">✓</span> Chính xác!<span class="fb-note">${q.note}</span>`;
+    card.classList.add('answered-correct');
+  } else {
+    fb.className = 'q-feedback wrong-fb show';
+    fb.innerHTML = `<span class="fb-icon">✗</span> Chưa đúng. Đáp án: <span class="fb-answer">${q.options[q.answer]}</span><span class="fb-note">${q.note}</span>`;
+    card.classList.add('answered-wrong');
+  }
+  addScore(correct);
+}
+
+// ==================== RENDER FILL ====================
+function renderFill() {
+  const wrap = document.getElementById('fill-questions');
+
+  // Word bank
+  const bankDiv = document.createElement('div');
+  bankDiv.className = 'q-card';
+  bankDiv.style.padding = '16px 20px';
+  bankDiv.innerHTML = `
+    <div class="word-bank">
+      <span class="word-bank-label">Bộ từ gợi ý — nhấn để điền</span>
+      ${wordBank.map((w, i) => `<span class="word-chip" id="chip-${i}" onclick="fillWord(${i}, '${w}')">${w}</span>`).join('')}
+    </div>
+  `;
+  wrap.appendChild(bankDiv);
+
+  fillData.forEach((q, qi) => {
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.id = 'fill-card-' + qi;
+
+    const parts = q.sentence.split('______');
+    const sentenceHtml = parts[0] + `<span style="display:inline-block;min-width:80px;border-bottom:2px solid var(--gold);margin:0 4px;"></span>` + parts[1];
+
+    card.innerHTML = `
+      <div class="q-header">
+        <span class="q-num">Q${qi + 1}</span>
+        <span class="q-type-badge badge-fill">Điền trống</span>
+        <div class="q-text">
+          <div class="jp-sentence">${sentenceHtml}</div>
+          <div class="vn-sentence">${q.vn}</div>
+        </div>
+      </div>
+      <div class="fill-area">
+        <div class="fill-input-row">
+          <input type="text" class="fill-input" id="fill-input-${qi}" placeholder="${q.hint}..." onkeydown="if(event.key==='Enter') checkFill(${qi})">
+          <button class="check-btn" id="fill-btn-${qi}" onclick="checkFill(${qi})">Kiểm tra</button>
+        </div>
+      </div>
+      <div class="q-feedback" id="fill-fb-${qi}"></div>
+    `;
+    wrap.appendChild(card);
+  });
+}
+
+let activeChipFill = null; // track which fill input is active
+
+function fillWord(chipIdx, word) {
+  // Find last focused input or first empty
+  const inputs = fillData.map((_, qi) => document.getElementById(`fill-input-${qi}`));
+  let target = null;
+  // find first empty enabled
+  for (let inp of inputs) {
+    if (!inp.disabled && inp.value === '') { target = inp; break; }
+  }
+  if (!target) return;
+  target.value = word;
+  target.focus();
+  document.getElementById('chip-' + chipIdx).classList.add('used');
+}
+
+function checkFill(qi) {
+  const q = fillData[qi];
+  const card = document.getElementById('fill-card-' + qi);
+  if (card.classList.contains('answered-correct') || card.classList.contains('answered-wrong')) return;
+
+  const input = document.getElementById(`fill-input-${qi}`);
+  const val = input.value.trim();
+  const correct = val === q.answer;
+
+  input.disabled = true;
+  document.getElementById(`fill-btn-${qi}`).disabled = true;
+
+  const fb = document.getElementById(`fill-fb-${qi}`);
+  if (correct) {
+    input.classList.add('correct');
+    fb.className = 'q-feedback correct-fb show';
+    fb.innerHTML = `<span class="fb-icon">✓</span> Chính xác!<span class="fb-note">${q.note}</span>`;
+    card.classList.add('answered-correct');
+  } else {
+    input.classList.add('wrong');
+    fb.className = 'q-feedback wrong-fb show';
+    fb.innerHTML = `<span class="fb-icon">✗</span> Chưa đúng. Đáp án: <span class="fb-answer">${q.answer}</span><span class="fb-note">${q.note}</span>`;
+    card.classList.add('answered-wrong');
+  }
+  addScore(correct);
+}
+
+// ==================== RENDER TF ====================
+function renderTF() {
+  const wrap = document.getElementById('tf-questions');
+  tfData.forEach((q, qi) => {
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.id = 'tf-card-' + qi;
+
+    card.innerHTML = `
+      <div class="q-header">
+        <span class="q-num">Q${qi + 1}</span>
+        <span class="q-type-badge badge-tf">Đúng / Sai</span>
+        <div class="q-text">
+          <div class="jp-sentence">${q.sentence}</div>
+          <div class="vn-sentence">${q.vn}</div>
+        </div>
+      </div>
+      <div class="tf-area">
+        <button class="tf-btn true-btn" id="tf-t-${qi}" onclick="checkTF(${qi}, true)">○ Đúng</button>
+        <button class="tf-btn false-btn" id="tf-f-${qi}" onclick="checkTF(${qi}, false)">✗ Sai</button>
+      </div>
+      <div class="q-feedback" id="tf-fb-${qi}"></div>
+    `;
+    wrap.appendChild(card);
+  });
+}
+
+function checkTF(qi, selected) {
+  const q = tfData[qi];
+  const card = document.getElementById('tf-card-' + qi);
+  if (card.classList.contains('answered-correct') || card.classList.contains('answered-wrong')) return;
+
+  const correct = selected === q.answer;
+  const tBtn = document.getElementById(`tf-t-${qi}`);
+  const fBtn = document.getElementById(`tf-f-${qi}`);
+  tBtn.disabled = true;
+  fBtn.disabled = true;
+
+  if (q.answer === true) tBtn.classList.add('correct');
+  else tBtn.classList.add(selected === true ? 'wrong' : '');
+  if (q.answer === false) fBtn.classList.add('correct');
+  else fBtn.classList.add(selected === false ? 'wrong' : '');
+
+  const fb = document.getElementById(`tf-fb-${qi}`);
+  if (correct) {
+    fb.className = 'q-feedback correct-fb show';
+    fb.innerHTML = `<span class="fb-icon">✓</span> Chính xác!<span class="fb-note">${q.note}</span>`;
+    card.classList.add('answered-correct');
+  } else {
+    fb.className = 'q-feedback wrong-fb show';
+    fb.innerHTML = `<span class="fb-icon">✗</span> Chưa đúng. Đáp án đúng là: <span class="fb-answer">${q.answer ? '○ Đúng' : '✗ Sai'}</span><span class="fb-note">${q.note}</span>`;
+    card.classList.add('answered-wrong');
+  }
+  addScore(correct);
+}
+
+// ==================== RENDER TRANS ====================
+function renderTrans() {
+  const wrap = document.getElementById('trans-questions');
+  transData.forEach((q, qi) => {
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.id = 'trans-card-' + qi;
+
+    card.innerHTML = `
+      <div class="q-header">
+        <span class="q-num">Q${qi + 1}</span>
+        <span class="q-type-badge badge-trans">Dịch nhanh</span>
+        <div class="q-text">
+          <div class="jp-sentence">${q.jp}</div>
+        </div>
+      </div>
+      <div class="trans-area">
+        <textarea class="trans-input" placeholder="Dịch sang tiếng Việt..." rows="2"></textarea>
+        <button class="trans-reveal-btn" onclick="revealTrans(${qi})">Xem đáp án</button>
+      </div>
+      <div class="q-feedback" id="trans-fb-${qi}"></div>
+    `;
+    wrap.appendChild(card);
+  });
+}
+
+function revealTrans(qi) {
+  const q = transData[qi];
+  const fb = document.getElementById(`trans-fb-${qi}`);
+  fb.className = 'q-feedback reveal-fb show';
+  fb.innerHTML = `<span class="fb-icon">💡</span> Đáp án tham khảo:<span class="fb-answer">${q.answer}</span><span class="fb-note">${q.note}</span>`;
+  const card = document.getElementById('trans-card-' + qi);
+  card.querySelector('.trans-reveal-btn').disabled = true;
+  card.querySelector('.trans-reveal-btn').textContent = 'Đã xem';
+}
+
+// ==================== RESULT ====================
+function showResult() {
+  const banner = document.getElementById('resultBanner');
+  banner.classList.add('show');
+  document.getElementById('resultScore').innerHTML = score + ' <span>/ ' + TOTAL + '</span>';
+
+  let label, note;
+  const pct = score / TOTAL;
+  if (pct >= 0.9) { label = 'Xuất sắc — 優秀'; note = 'Sẵn sàng thi và đi làm thực tế!'; }
+  else if (pct >= 0.75) { label = 'Tốt — 良好'; note = 'Ôn lại phần sai, thử lại sau.'; }
+  else if (pct >= 0.6) { label = 'Trung bình — もう少し'; note = 'Cần ôn lại từ vựng chương 1.'; }
+  else { label = 'Cần cố gắng — 要復習'; note = 'Quay về bảng từ vựng và học lại từ đầu.'; }
+
+  document.getElementById('resultLabel').textContent = label;
+  document.getElementById('resultNote').textContent = note;
+  banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function resetAll() {
+  score = 0;
+  answered = 0;
+  updateProgress();
+
+  ['mc-questions', 'fill-questions', 'tf-questions', 'trans-questions'].forEach(id => {
+    document.getElementById(id).innerHTML = '';
+  });
+
+  document.getElementById('resultBanner').classList.remove('show');
+  renderMC();
+  renderFill();
+  renderTF();
+  renderTrans();
+  switchTab('mc');
+}
+
+// ==================== TABS ====================
+function switchTab(tab) {
+  document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  event.currentTarget.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ==================== INIT ====================
+renderMC();
+renderFill();
+renderTF();
+renderTrans();
+updateProgress();
+</script>
+</body>
+</html>
